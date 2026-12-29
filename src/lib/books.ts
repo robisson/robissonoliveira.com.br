@@ -9,7 +9,7 @@ export type BookYear = {
 };
 
 export const bookYears: BookYear[] = [
-  { year: "2026", count: 4, path: "/livros/", source: "src/data/legacy-pages/livros.htm" },
+  { year: "2026", count: 6, path: "/livros/", source: "src/data/legacy-pages/livros.htm" },
   { year: "2025", count: 33, path: "/livros/2025/", source: "src/data/legacy-pages/livros/2025.htm" },
   { year: "2024", count: 17, path: "/livros/2024/", source: "src/data/legacy-pages/livros/2024.htm" },
   { year: "2023", count: 23, path: "/livros/2023/", source: "src/data/legacy-pages/livros/2023.htm" },
