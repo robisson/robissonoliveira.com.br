@@ -1,6 +1,6 @@
 # robissonoliveira.com.br
 
-Site pessoal estatico de Robisson Oliveira, atualmente em migracao para uma arquitetura moderna com Astro.
+Site pessoal estatico de Robisson Oliveira, gerado com Astro.
 
 A ideia desta versao e manter o site 100% estatico, com HTML gerado no build, conteudo versionado no Git e uma experiencia local simples para escrever, testar e evoluir o design antes de publicar.
 
@@ -66,8 +66,6 @@ Esse comando executa:
 - `npm run check`: valida tipos, content collections e arquivos Astro.
 - `npm run build`: gera o site estatico completo.
 
-Hoje podem aparecer hints em arquivos legados como `gulpfile.js` e `server.js`, mas o importante e manter `0 errors`.
-
 ## Estrutura de diretorios
 
 ```text
@@ -100,15 +98,8 @@ Hoje podem aparecer hints em arquivos legados como `gulpfile.js` e `server.js`, 
 |   `-- styles/
 |       `-- global.css
 |-- public/
+|   |-- assets/
 |   `-- blog/
-|-- assets/
-|   |-- images/
-|   |-- font/
-|   `-- scss/
-|-- blog/
-|   `-- wp-content/
-|-- livros/
-|-- *.htm
 `-- dist/
 ```
 
@@ -187,29 +178,13 @@ A pagina de livros foi mantida estatica, mas reorganizada para evitar uma pagina
 - `src/lib/books.ts`: indice dos anos, contagens e caminhos.
 - `src/pages/livros/index.astro`: entrada principal, hoje apontando para o ano mais recente.
 - `src/pages/livros/[year].astro`: gera uma pagina estatica por ano usando os HTMLs existentes como fonte.
-- `livros.htm` e `livros/*.htm`: HTMLs legados usados como base para os anos.
+- `src/data/legacy-pages/livros.htm` e `src/data/legacy-pages/livros/*.htm`: HTMLs legados usados como base para os anos.
 
 Como o site e estatico, as contagens de livros por ano ficam declaradas no codigo e devem ser atualizadas manualmente quando novos livros forem adicionados.
 
-### Assets
+### Arquivos publicos
 
-- `assets/images/`: imagens usadas por paginas da home, sobre e projetos.
-- `assets/font/`: fontes legadas do site.
-- `assets/scss/`: SCSS legado ainda mantido no repositorio.
-- `public/blog/`: imagens dos posts do blog Astro.
-- `blog/wp-content/uploads/`: assets legados ainda usados por algumas paginas, principalmente livros e certificacoes.
-
-### Arquivos legados
-
-Ainda existem arquivos estaticos antigos na raiz e em algumas pastas:
-
-- `index.htm`
-- `livros.htm`
-- `livros/*.htm`
-- `server.js`
-- `gulpfile.js`
-
-Eles foram preservados durante a migracao para reduzir risco e manter historico do site original. A nova arquitetura deve evoluir preferencialmente dentro de `src/`, `public/` e `assets/`.
+As imagens, os scripts e os arquivos estaticos ficam em `public/`. As capas e certificacoes mantem os enderecos em `public/blog/wp-content/uploads/` para preservar os links existentes.
 
 ## Fluxo para criar um novo post
 
@@ -233,4 +208,4 @@ Esses arquivos documentam o fluxo que vem sendo usado aqui: manter o site 100% e
 
 ## Publicacao
 
-Este branch moderno e para validacao local antes de publicar. Quando estiver aprovado, gere o build com `npm run build` e publique o conteudo estatico gerado conforme o fluxo do GitHub Pages/repo.
+O GitHub Pages publica a raiz da branch `master`. Rode `npm run validate` e copie `dist/.` para a raiz. Confira se as pastas geradas na raiz correspondem ao build, removendo arquivos obsoletos apenas nessas pastas. Preserve `CNAME` e `.nojekyll`.

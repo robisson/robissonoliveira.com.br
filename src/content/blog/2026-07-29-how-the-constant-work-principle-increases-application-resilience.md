@@ -246,7 +246,7 @@ Furthermore, the simplicity makes the system easier to maintain in the long term
 
 ## Constant work produces static stability
 
-It's worth naming a concept that goes hand in hand with constant work: [**static stability**](https://www.robissonoliveira.com.br/blog/2024-08-05-how-static-stability-increases-application-resilience/). A system is statically stable when it keeps operating correctly during a failure **without changing its state** — without making new decisions, without triggering recovery paths, without depending on a control plane to "fix" things in the heat of the moment when its dependencies fail.
+It's worth naming a concept that goes hand in hand with constant work: [**static stability**](/en/blog/2024-08-05-how-static-stability-increases-application-resilience/). A system is statically stable when it keeps operating correctly during a failure **without changing its state** — without making new decisions, without triggering recovery paths, without depending on a control plane to "fix" things in the heat of the moment when its dependencies fail.
 
 The relationship between the two is direct: **constant work is the mechanism that produces static stability.** Route 53 is statically stable precisely *because* it does constant work — when an Availability Zone goes down, it doesn't need to react, recalculate, or switch modes, because it was already checking all endpoints all the time. The loss of the AZ doesn't represent a new event to be handled; it just represents fewer positive responses within the same work that was already being done. That's why the two principles always appear together in AWS reliability literature: constant work is the *how*, static stability is the *result*.
 
